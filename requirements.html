@@ -1,0 +1,213 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入伍条件 - 军营生活</title>
+  
+  <!-- 引入必要资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            army: {
+              green: '#2D5E40',      // 军绿色主色调
+              light: '#8AAA79',      // 浅军绿
+              dark: '#1A3A2A'        // 深军绿
+            },
+            military: {
+              red: '#C42021',        // 军功红
+              gold: '#D4AF37'        // 金色徽章
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* 确保页面紧凑，一屏容纳 */
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+    
+    /* 条件卡片悬停效果 */
+    .requirement-card {
+      transition: transform 0.3s ease;
+    }
+    .requirement-card:hover {
+      transform: translateY(-5px);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+  <!-- 导航栏（与入伍优势页面保持一致） -->
+  <header class="bg-army-dark text-white py-3">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <!-- 左侧图标+标题 -->
+      <div class="flex items-center">
+        <img src="img/五星.png" alt="图标" class="w-10 h-10 mr-2">
+        <span class="font-bold text-xl">参军报国，无上光荣！</span>
+      </div>
+      
+      <!-- 右侧导航菜单 -->
+      <div class="hidden md:flex space-x-6 text-sm">
+        <a href="index.html" class="hover:text-military-gold transition-colors">首页</a>
+		<a href="honor.html" class="hover:text-military-gold transition-colors">英雄事迹</a>
+        <a href="benefits.html" class="hover:text-military-gold transition-colors">入伍优势</a>
+        <a href="requirements.html" class="text-military-gold">入伍条件</a>
+        <a href="process.html" class="hover:text-military-gold transition-colors">入伍流程</a>
+        <a href="gallery.html" class="hover:text-military-gold transition-colors">军营生活</a>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <div class="md:hidden">
+        <button id="menu-toggle" class="text-white">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-army-dark px-4 py-2 text-sm">
+      <a href="index.html" class="block py-2 hover:text-military-gold">首页</a>
+	  <a href="honor.html" class="block py-2 hover:text-military-gold">英雄事迹</a>
+	  
+      <a href="benefits.html" class="block py-2 hover:text-military-gold">入伍优势</a>
+      <a href="requirements.html" class="block py-2 text-military-gold">入伍条件</a>
+      <a href="process.html" class="block py-2 hover:text-military-gold">入伍流程</a>
+      <a href="gallery.html" class="block py-2 hover:text-military-gold">军营生活</a>
+    </div>
+  </header>
+
+  <!-- 核心内容区（一屏容纳） -->
+  <main class="container mx-auto px-4 py-6">
+    <!-- 标题区 -->
+    <div class="text-center mb-6">
+      <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-army-dark mb-2">参军入伍基本条件</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-sm">
+        了解参军的基本要求，对照自身条件，做好入伍准备
+      </p>
+    </div>
+    
+    <!-- 条件卡片网格（紧凑布局） -->
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+      <!-- 条件1：年龄要求 -->
+      <div class="requirement-card bg-white rounded-lg shadow-sm p-4">
+        <div class="flex items-center mb-3">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center mr-3">
+            <i class="fa fa-calendar text-white"></i>
+          </div>
+          <h3 class="text-lg font-bold text-army-dark">年龄要求</h3>
+        </div>
+        <ul class="text-gray-600 text-sm space-y-2 ml-13">
+          <li>• 男青年：年满18至22周岁</li>
+          <li>• 女青年：年满18至22周岁</li>
+          <li>• 大专以上文化程度可放宽至24周岁</li>
+          <li>• 初中文化程度不超过20周岁</li>
+        </ul>
+      </div>
+      
+      <!-- 条件2：学历要求 -->
+      <div class="requirement-card bg-white rounded-lg shadow-sm p-4">
+        <div class="flex items-center mb-3">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center mr-3">
+            <i class="fa fa-book text-white"></i>
+          </div>
+          <h3 class="text-lg font-bold text-army-dark">学历要求</h3>
+        </div>
+        <ul class="text-gray-600 text-sm space-y-2 ml-13">
+          <li>• 高中（含中专、职高、技校）毕业及以上文化程度</li>
+          <li>• 优先征集大学生（含在校生、毕业生）</li>
+          <li>• 初中文化程度仅限部分地区农村户籍青年</li>
+        </ul>
+      </div>
+      
+      <!-- 条件3：身体条件 -->
+      <div class="requirement-card bg-white rounded-lg shadow-sm p-4">
+        <div class="flex items-center mb-3">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center mr-3">
+            <i class="fa fa-heartbeat text-white"></i>
+          </div>
+          <h3 class="text-lg font-bold text-army-dark">身体条件</h3>
+        </div>
+        <ul class="text-gray-600 text-sm space-y-2 ml-13">
+          <li>• 身高：男性160cm以上，女性158cm以上</li>
+          <li>• 体重：BMI在18.5-24之间（特殊兵种有调整）</li>
+          <li>• 视力：裸眼视力不低于4.5（矫正视力不低于4.8）</li>
+          <li>• 无传染性疾病、精神疾病及其他严重疾病</li>
+        </ul>
+      </div>
+      
+      <!-- 条件4：政治条件 -->
+      <div class="requirement-card bg-white rounded-lg shadow-sm p-4">
+        <div class="flex items-center mb-3">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center mr-3">
+            <i class="fa fa-shield text-white"></i>
+          </div>
+          <h3 class="text-lg font-bold text-army-dark">政治条件</h3>
+        </div>
+        <ul class="text-gray-600 text-sm space-y-2 ml-13">
+          <li>• 热爱中国共产党，热爱社会主义祖国</li>
+          <li>• 遵纪守法，品德优良，无违法犯罪记录</li>
+          <li>• 家庭成员及主要社会关系政治清白</li>
+          <li>• 符合征兵政治考核标准</li>
+        </ul>
+      </div>
+      
+      <!-- 条件5：其他要求 -->
+      <div class="requirement-card bg-white rounded-lg shadow-sm p-4 md:col-span-2">
+        <div class="flex items-center mb-3">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center mr-3">
+            <i class="fa fa-exclamation-circle text-white"></i>
+          </div>
+          <h3 class="text-lg font-bold text-army-dark">其他特殊要求</h3>
+        </div>
+        <ul class="text-gray-600 text-sm space-y-2 ml-13 grid grid-cols-1 sm:grid-cols-2 gap-2">
+          <li>• 普通高等学校在校生可保留学籍，退役后复学</li>
+          <li>• 少数民族和特殊技能人才优先征集</li>
+          <li>• 纹身不得位于面部、颈部及裸露部位，内容积极健康</li>
+          <li>• 符合《应征公民体格检查标准》和《征兵政治考核工作规定》</li>
+        </ul>
+      </div>
+    </div>
+    
+    <!-- 政策链接区 -->
+    <div class="mt-6 bg-army-light bg-opacity-10 p-4 rounded-lg text-sm">
+      <p class="text-gray-700">
+        具体条件以当年征兵政策为准，详细标准可查询
+        <a href="https://www.gfbzb.gov.cn/" target="_blank" class="text-military-red hover:underline">
+          全国征兵网
+        </a>
+        或咨询当地征兵办公室。
+      </p>
+    </div>
+  </main>
+
+  <!-- 精简页脚 -->
+  <footer class="bg-army-dark text-white py-3 mt-6">
+    <div class="container mx-auto px-4 text-center text-xs">
+      <p> 
+        <a href="https://www.gfbzb.gov.cn/" target="_blank" class="text-military-gold hover:underline">
+          全国征兵网
+        </a> 
+      </p>
+    </div>
+  </footer>
+
+  <!-- 移动端菜单交互 -->
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

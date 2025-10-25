@@ -1,0 +1,442 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>军营生活 - 军旅影像专栏</title>
+  
+  <!-- 引入必要资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            army: {
+              green: '#2D5E40',      // 军绿色主色调
+              light: '#8AAA79',      // 浅军绿
+              dark: '#1A3A2A'        // 深军绿
+            },
+            military: {
+              red: '#C42021',        // 军功红
+              gold: '#D4AF37'        // 金色徽章
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* 视频容器基础样式 */
+    .video-wrapper {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16/9;
+      background-color: #000;
+      border-radius: 0.5rem;
+      overflow: hidden;
+    }
+    
+    /* 视频控制栏样式 */
+    .video-controls {
+      position: absolute;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      background: linear-gradient(transparent, rgba(0,0,0,0.8));
+      padding: 0.5rem;
+      opacity: 0;
+      transition: opacity 0.3s ease;
+    }
+    .video-wrapper:hover .video-controls {
+      opacity: 1;
+    }
+    
+    /* 进度条样式 */
+    .progress-bar {
+      height: 4px;
+      background-color: rgba(255,255,255,0.3);
+      border-radius: 2px;
+      cursor: pointer;
+      position: relative;
+    }
+    .progress-filled {
+      height: 100%;
+      background-color: #C42021;
+      border-radius: 2px;
+      width: 0%;
+    }
+    
+    /* 控制按钮通用样式 */
+    .control-btn {
+      width: 36px;
+      height: 36px;
+      border-radius: 50%;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      color: white;
+      background: rgba(255,255,255,0.2);
+      cursor: pointer;
+      transition: all 0.2s ease;
+    }
+    .control-btn:hover {
+      background: rgba(255,255,255,0.4);
+    }
+    
+    /* 图片画廊样式 */
+    .gallery-img-container {
+      overflow: hidden;
+      border-radius: 0.5rem;
+      cursor: pointer;
+    }
+    .gallery-img {
+      transition: transform 0.5s ease;
+    }
+    .gallery-img-container:hover .gallery-img {
+      transform: scale(1.05);
+    }
+    
+    /* 图片预览弹窗 */
+    .img-modal {
+      position: fixed;
+      top: 0;
+      left: 0;
+      right: 0;
+      bottom: 0;
+      background: rgba(0,0,0,0.9);
+      z-index: 50;
+      display: none;
+      align-items: center;
+      justify-content: center;
+    }
+    .img-modal.active {
+      display: flex;
+    }
+    .modal-img {
+      max-width: 90%;
+      max-height: 80vh;
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+  <!-- 导航栏（与其他页面保持一致） -->
+  <header class="bg-army-dark text-white py-3">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <!-- 左侧图标+标题 -->
+      <div class="flex items-center">
+        <img src="img/五星.png" alt="图标" class="w-10 h-10 mr-2">
+        <span class="font-bold text-xl">参军报国，无上光荣！</span>
+      </div>
+      
+      <!-- 右侧导航菜单 -->
+      <div class="hidden md:flex space-x-6 text-sm">
+        <a href="index.html" class="hover:text-military-gold transition-colors">首页</a>
+        <a href="honor.html" class="hover:text-military-gold transition-colors">英雄事迹</a>
+        <a href="benefits.html" class="hover:text-military-gold transition-colors">入伍优势</a>
+        <a href="requirements.html" class="hover:text-military-gold transition-colors">入伍条件</a>
+        <a href="process.html" class="hover:text-military-gold transition-colors">入伍流程</a>
+        <a href="gallery.html" class="text-military-gold">军营生活</a>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <div class="md:hidden">
+        <button id="menu-toggle" class="text-white">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-army-dark px-4 py-2 text-sm">
+      <a href="index.html" class="block py-2 hover:text-military-gold">首页</a>
+      <a href="honor.html" class="block py-2 hover:text-military-gold">英雄事迹</a>
+      <a href="benefits.html" class="block py-2 hover:text-military-gold">入伍优势</a>
+      <a href="requirements.html" class="block py-2 hover:text-military-gold">入伍条件</a>
+      <a href="process.html" class="block py-2 hover:text-military-gold">入伍流程</a>
+      <a href="gallery.html" class="block py-2 text-military-gold">军营生活</a>
+    </div>
+  </header>
+
+  <!-- 核心内容区 -->
+  <main class="container mx-auto px-4 py-6">
+    <!-- 标题区 -->
+    <div class="text-center mb-6">
+      <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-army-dark mb-2">军营生活</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-sm">
+        展现军人风采，感受热血青春
+      </p>
+    </div>
+    
+    <!-- 视频播放区 -->
+    <div class="bg-white rounded-lg shadow-sm p-4 mb-6">
+      <h3 class="text-lg font-bold text-army-dark mb-4 flex items-center">
+        <i class="fa fa-play-circle text-military-red mr-2"></i>
+        《有我视频》观看
+      </h3>
+      
+      <!-- 视频容器（核心播放区） -->
+      <div class="video-wrapper">
+        <!-- 视频元素 -->
+        <video id="campus-video" class="w-full h-full object-cover" poster="img/有我.jpg">
+          <source src="img/有我.mp4" type="video/mp4">
+          您的浏览器不支持视频播放
+        </video>
+        
+        <!-- 初始播放按钮 -->
+        <div id="play-initial" class="absolute inset-0 flex items-center justify-center">
+          <div class="w-16 h-16 bg-military-red rounded-full flex items-center justify-center cursor-pointer">
+            <i class="fa fa-play text-white text-2xl ml-1"></i>
+          </div>
+        </div>
+        
+        <!-- 视频控制栏 -->
+        <div class="video-controls">
+          <div class="progress-bar" id="progress-bar">
+            <div class="progress-filled" id="progress-filled"></div>
+          </div>
+          
+          <div class="flex items-center justify-between mt-3">
+            <div class="flex items-center space-x-2">
+              <button class="control-btn" id="play-pause">
+                <i class="fa fa-play"></i>
+              </button>
+              <button class="control-btn" id="mute-btn">
+                <i class="fa fa-volume-up"></i>
+              </button>
+              <span class="text-white text-sm" id="time-display">0:00 / 0:00</span>
+            </div>
+            
+            <div class="flex items-center space-x-2">
+              <button class="control-btn" id="pip-btn">
+                <i class="fa fa-clone"></i>
+              </button>
+              <button class="control-btn" id="fullscreen-btn">
+                <i class="fa fa-expand"></i>
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+      
+      <p class="text-gray-500 text-xs mt-3 italic">
+        
+      </p>
+    </div>
+    
+    <!-- 图片展示区 -->
+    <div class="bg-white rounded-lg shadow-sm p-4">
+      <h3 class="text-lg font-bold text-army-dark mb-4 flex items-center">
+        <i class="fa fa-images text-military-red mr-2"></i>
+        军营生活图集
+      </h3>
+      
+      <!-- 图片网格（预留6个位置） -->
+      <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+        <!-- 图片1 -->
+        <div class="gallery-img-container">
+          <!-- 【图片1插入位置】替换src为实际图片路径 -->
+          <img src="img/抗震救灾1.jpg" alt="军营训练" class="gallery-img w-full h-48 object-cover">
+        </div>
+        
+        <!-- 图片2 -->
+        <div class="gallery-img-container">
+          <!-- 【图片2插入位置】替换src为实际图片路径 -->
+          <img src="img/训练1.jpg" alt="军事训练" class="gallery-img w-full h-48 object-cover">
+        </div>
+        
+        <!-- 图片3 -->
+        <div class="gallery-img-container">
+          <!-- 【图片3插入位置】替换src为实际图片路径 -->
+          <img src="img/战友情.JPG" alt="战友合影" class="gallery-img w-full h-48 object-cover">
+        </div>
+        
+        <!-- 图片4 -->
+        <div class="gallery-img-container">
+          <!-- 【图片4插入位置】替换src为实际图片路径 -->
+          <img src="img/文体.jpg" alt="军营文化" class="gallery-img w-full h-48 object-cover">
+        </div>
+        
+        <!-- 图片5 -->
+        <div class="gallery-img-container">
+          <!-- 【图片5插入位置】替换src为实际图片路径 -->
+          <img src="img/图片欣赏/2.jpg" alt="武器装备" class="gallery-img w-full h-48 object-cover">
+        </div>
+        
+        <!-- 图片6 -->
+        <div class="gallery-img-container">
+          <!-- 【图片6插入位置】替换src为实际图片路径 -->
+          <img src="img/文体4.jpg" alt="军营生活" class="gallery-img w-full h-48 object-cover">
+        </div>
+      </div>
+      
+      <!-- 图片预览弹窗 -->
+      <div class="img-modal" id="img-modal">
+        <button class="absolute top-4 right-4 text-white text-3xl" id="close-modal">
+          <i class="fa fa-times"></i>
+        </button>
+        <img src="" alt="大图预览" class="modal-img" id="modal-img">
+      </div>
+    </div>
+  </main>
+
+  <!-- 页脚 -->
+  <footer class="bg-army-dark text-white py-3 mt-6">
+    <div class="container mx-auto px-4 text-center text-xs">
+      <p> 
+        
+        <a href="https://www.gfbzb.gov.cn/" target="_blank" class="text-military-gold hover:underline">
+          全国征兵网
+        </a> 
+      </p>
+    </div>
+  </footer>
+
+  <!-- 交互脚本 -->
+  <script>
+    // 移动端菜单切换
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // 视频控制功能
+    document.addEventListener('DOMContentLoaded', function() {
+      // 获取真实视频元素
+      const video = document.getElementById('campus-video');
+      const videoWrapper = document.querySelector('.video-wrapper');
+      const playInitial = document.getElementById('play-initial');
+      const playPauseBtn = document.getElementById('play-pause');
+      const muteBtn = document.getElementById('mute-btn');
+      const progressBar = document.getElementById('progress-bar');
+      const progressFilled = document.getElementById('progress-filled');
+      const timeDisplay = document.getElementById('time-display');
+      const fullscreenBtn = document.getElementById('fullscreen-btn');
+      const pipBtn = document.getElementById('pip-btn');
+
+      // 初始播放按钮
+      playInitial.addEventListener('click', function() {
+        playInitial.style.display = 'none';
+        video.play().catch(err => {
+          console.log('播放失败:', err);
+          alert('视频播放失败，请检查文件路径是否正确');
+        });
+        playPauseBtn.innerHTML = '<i class="fa fa-pause"></i>';
+      });
+
+      // 播放/暂停按钮
+      playPauseBtn.addEventListener('click', togglePlay);
+      video.addEventListener('click', togglePlay);
+
+      function togglePlay() {
+        if (video.paused || video.ended) {
+          video.play();
+          playPauseBtn.innerHTML = '<i class="fa fa-pause"></i>';
+        } else {
+          video.pause();
+          playPauseBtn.innerHTML = '<i class="fa fa-play"></i>';
+        }
+      }
+
+      // 静音按钮
+      muteBtn.addEventListener('click', function() {
+        video.muted = !video.muted;
+        muteBtn.innerHTML = video.muted ? 
+          '<i class="fa fa-volume-off"></i>' : 
+          '<i class="fa fa-volume-up"></i>';
+      });
+
+      // 进度条自动更新
+      video.addEventListener('timeupdate', updateProgress);
+
+      function updateProgress() {
+        const percent = (video.currentTime / video.duration) * 100;
+        progressFilled.style.width = `${percent}%`;
+
+        // 格式化时间显示
+        const currentTime = formatTime(video.currentTime);
+        const duration = formatTime(video.duration || 0);
+        timeDisplay.textContent = `${currentTime} / ${duration}`;
+      }
+
+      // 时间格式化工具
+      function formatTime(seconds) {
+        const minutes = Math.floor(seconds / 60);
+        seconds = Math.floor(seconds % 60);
+        return `${minutes}:${seconds.toString().padStart(2, '0')}`;
+      }
+
+      // 进度条点击跳转
+      progressBar.addEventListener('click', function(e) {
+        const pos = (e.offsetX / this.offsetWidth) * video.duration;
+        video.currentTime = pos;
+      });
+
+      // 全屏功能
+      fullscreenBtn.addEventListener('click', function() {
+        if (!document.fullscreenElement) {
+          videoWrapper.requestFullscreen().catch(err => {
+            alert(`全屏失败: ${err.message}`);
+          });
+          fullscreenBtn.innerHTML = '<i class="fa fa-compress"></i>';
+        } else {
+          document.exitFullscreen();
+          fullscreenBtn.innerHTML = '<i class="fa fa-expand"></i>';
+        }
+      });
+
+      // 画中画功能
+      pipBtn.addEventListener('click', function() {
+        if (document.pictureInPictureElement) {
+          document.exitPictureInPicture();
+        } else if (document.pictureInPictureEnabled) {
+          video.requestPictureInPicture();
+        }
+      });
+
+      // 视频结束后重置
+      video.addEventListener('ended', function() {
+        playInitial.style.display = 'flex';
+        playPauseBtn.innerHTML = '<i class="fa fa-play"></i>';
+      });
+
+      // 视频加载错误提示
+      video.addEventListener('error', function() {
+        console.log('视频错误:', video.error);
+        alert('视频加载失败，请检查文件是否存在或格式是否正确');
+      });
+      
+      // 图片预览功能
+      const galleryImages = document.querySelectorAll('.gallery-img');
+      const imgModal = document.getElementById('img-modal');
+      const modalImg = document.getElementById('modal-img');
+      const closeModal = document.getElementById('close-modal');
+      
+      galleryImages.forEach(img => {
+        img.addEventListener('click', function() {
+          modalImg.src = this.src;
+          imgModal.classList.add('active');
+          document.body.style.overflow = 'hidden';
+        });
+      });
+      
+      closeModal.addEventListener('click', function() {
+        imgModal.classList.remove('active');
+        document.body.style.overflow = 'auto';
+      });
+      
+      imgModal.addEventListener('click', function(e) {
+        if (e.target === imgModal) {
+          imgModal.classList.remove('active');
+          document.body.style.overflow = 'auto';
+        }
+      });
+    });
+  </script>
+</body>
+</html>

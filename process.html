@@ -1,0 +1,236 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>入伍流程 - 参军报国</title>
+  
+  <!-- 引入必要资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            army: {
+              green: '#2D5E40',      // 军绿色主色调
+              light: '#8AAA79',      // 浅军绿
+              dark: '#1A3A2A'        // 深军绿
+            },
+            military: {
+              red: '#C42021',        // 军功红
+              gold: '#D4AF37'        // 金色徽章
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style>
+    /* 确保页面紧凑，一屏容纳 */
+    html, body {
+      height: 100%;
+      overflow-x: hidden;
+    }
+    
+    /* 流程步骤动画效果 */
+    .process-step {
+      transition: transform 0.3s ease;
+    }
+    .process-step:hover {
+      transform: translateX(5px);
+    }
+  </style>
+</head>
+
+<body class="bg-gray-50">
+  <!-- 导航栏（保持风格统一） -->
+  <header class="bg-army-dark text-white py-3">
+    <div class="container mx-auto px-4 flex justify-between items-center">
+      <!-- 左侧图标+标题 -->
+      <div class="flex items-center">
+        <img src="img/五星.png" alt="图标" class="w-10 h-10 mr-2">
+        <span class="font-bold text-xl">参军报国，无上光荣！</span>
+      </div>
+      
+      <!-- 右侧导航菜单 -->
+      <div class="hidden md:flex space-x-6 text-sm">
+        <a href="index.html" class="hover:text-military-gold transition-colors">首页</a>
+		<a href="honor.html" class="hover:text-military-gold transition-colors">英雄事迹</a>
+		
+        <a href="benefits.html" class="hover:text-military-gold transition-colors">入伍优势</a>
+        <a href="requirements.html" class="hover:text-military-gold transition-colors">入伍条件</a>
+        <a href="process.html" class="text-military-gold">入伍流程</a>
+        <a href="gallery.html" class="hover:text-military-gold transition-colors">军营生活</a>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <div class="md:hidden">
+        <button id="menu-toggle" class="text-white">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </div>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-army-dark px-4 py-2 text-sm">
+      <a href="index.html" class="block py-2 hover:text-military-gold">首页</a>
+	  <a href="honor.html" class="block py-2 hover:text-military-gold">英雄事迹</a>
+	  
+      <a href="benefits.html" class="block py-2 hover:text-military-gold">入伍优势</a>
+      <a href="requirements.html" class="block py-2 hover:text-military-gold">入伍条件</a>
+      <a href="process.html" class="block py-2 text-military-gold">入伍流程</a>
+	  
+      <a href="gallery.html" class="block py-2 hover:text-military-gold">军营生活</a>
+    </div>
+  </header>
+
+  <!-- 核心内容区（一屏容纳） -->
+  <main class="container mx-auto px-4 py-6">
+    <!-- 标题区 -->
+    <div class="text-center mb-6">
+      <h2 class="text-[clamp(1.5rem,3vw,2rem)] font-bold text-army-dark mb-2">参军入伍流程步骤</h2>
+      <p class="text-gray-600 max-w-2xl mx-auto text-sm">
+        清晰了解入伍全流程，提前做好准备，顺利完成报名参军
+      </p>
+    </div>
+    
+    <!-- 流程步骤（时间线布局） -->
+    <div class="space-y-4 relative">
+      <!-- 流程线（竖线） -->
+      <div class="absolute left-3 md:left-[calc(50%-6px)] top-0 bottom-0 w-0.5 bg-army-light transform md:left-[calc(50%-6px)]"></div>
+      
+      <!-- 步骤1：网上报名 -->
+      <div class="process-step relative flex flex-col md:flex-row items-start">
+        <div class="flex items-center z-10 mb-3 md:mb-0">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center text-white font-bold">1</div>
+          <h3 class="text-2xl font-extrabold text-army-dark ml-3 md:hidden">网上报名登记</h3>
+        </div>
+        <div class="md:w-1/2 md:pr-8 md:text-left hidden md:block">
+          <h3 class="text-2xl font-extrabold text-army-dark">网上报名登记</h3>
+        </div>
+        <div class="md:w-1/2 md:pl-8 flex-1">
+          <div class="bg-white rounded-lg shadow-sm p-4">
+            <p class="text-gray-600 text-sm">
+              登录<a href="https://www.gfbzb.gov.cn/" target="_blank" class="text-military-red hover:underline">全国征兵网</a>，填写个人信息进行兵役登记和应征报名，打印《应征报名表》。
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 步骤2：初审初检 -->
+      <div class="process-step relative flex flex-col md:flex-row items-start">
+        <div class="flex items-center z-10 mb-3 md:mb-0">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center text-white font-bold">2</div>
+          <h3 class="text-2xl font-extrabold text-army-dark ml-3 md:hidden">初审初检</h3>
+        </div>
+        <div class="md:w-1/2 md:pr-8 md:text-left hidden md:block">
+          <h3 class="text-2xl font-extrabold text-army-dark">初审初检</h3>
+        </div>
+        <div class="md:w-1/2 md:pl-8 flex-1">
+          <div class="bg-white rounded-lg shadow-sm p-4">
+            <p class="text-gray-600 text-sm">
+              携带报名表、身份证、学历证明等材料，到户籍地乡镇（街道）武装部参加初审，进行身高、体重、视力等基础项目检查。
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 步骤3：体检政审 -->
+      <div class="process-step relative flex flex-col md:flex-row items-start">
+        <div class="flex items-center z-10 mb-3 md:mb-0">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center text-white font-bold">3</div>
+          <h3 class="text-2xl font-extrabold text-army-dark ml-3 md:hidden">体检政审</h3>
+        </div>
+        <div class="md:w-1/2 md:pr-8 md:text-left hidden md:block">
+          <h3 class="text-2xl font-extrabold text-army-dark">体检政审</h3>
+        </div>
+        <div class="md:w-1/2 md:pl-8 flex-1">
+          <div class="bg-white rounded-lg shadow-sm p-4">
+            <p class="text-gray-600 text-sm">
+              参加县级征兵办组织的全面体检（内科、外科、五官科等），同时由公安机关和武装部进行政治考核。
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 步骤4：审批定兵 -->
+      <div class="process-step relative flex flex-col md:flex-row items-start">
+        <div class="flex items-center z-10 mb-3 md:mb-0">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center text-white font-bold">4</div>
+          <h3 class="text-2xl font-extrabold text-army-dark ml-3 md:hidden">审批定兵</h3>
+        </div>
+        <div class="md:w-1/2 md:pr-8 md:text-left hidden md:block">
+          <h3 class="text-2xl font-extrabold text-army-dark">审批定兵</h3>
+        </div>
+        <div class="md:w-1/2 md:pl-8 flex-1">
+          <div class="bg-white rounded-lg shadow-sm p-4">
+            <p class="text-gray-600 text-sm">
+              征兵办公室根据体检、政审结果，结合学历、专长等因素，集体研究确定入伍对象，张榜公示。
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 步骤5：役前训练 -->
+      <div class="process-step relative flex flex-col md:flex-row items-start">
+        <div class="flex items-center z-10 mb-3 md:mb-0">
+          <div class="w-10 h-10 bg-army-green rounded-full flex items-center justify-center text-white font-bold">5</div>
+          <h3 class="text-2xl font-extrabold text-army-dark ml-3 md:hidden">役前训练</h3>
+        </div>
+        <div class="md:w-1/2 md:pr-8 md:text-left hidden md:block">
+          <h3 class="text-2xl font-extrabold text-army-dark">役前训练</h3>
+        </div>
+        <div class="md:w-1/2 md:pl-8 flex-1">
+          <div class="bg-white rounded-lg shadow-sm p-4">
+            <p class="text-gray-600 text-sm">
+              对已定兵青年进行短期集中训练，适应军营生活节奏，筛选身体和思想不合格人员。
+            </p>
+          </div>
+        </div>
+      </div>
+      
+      <!-- 步骤6：批准入伍 -->
+      <div class="process-step relative flex flex-col md:flex-row items-start">
+        <div class="flex items-center z-10 mb-3 md:mb-0">
+          <div class="w-10 h-10 bg-military-red rounded-full flex items-center justify-center text-white font-bold">6</div>
+          <h3 class="text-2xl font-extrabold text-army-dark ml-3 md:hidden">批准入伍</h3>
+        </div>
+        <div class="md:w-1/2 md:pr-8 md:text-left hidden md:block">
+          <h3 class="text-2xl font-extrabold text-army-dark">批准入伍</h3>
+        </div>
+        <div class="md:w-1/2 md:pl-8 flex-1">
+          <div class="bg-white rounded-lg shadow-sm p-4">
+            <p class="text-gray-600 text-sm">
+              发放《入伍通知书》，办理户口注销、党团组织关系转接等手续，按规定时间到指定地点集合，奔赴军营。
+            </p>
+          </div>
+        </div>
+      </div>
+    </div>
+  </main>
+
+  <!-- 精简页脚 -->
+  <footer class="bg-army-dark text-white py-3 mt-6">
+    <div class="container mx-auto px-4 text-center text-xs">
+      <p> 
+        <a href="https://www.gfbzb.gov.cn/" target="_blank" class="text-military-gold hover:underline">
+          全国征兵网
+        </a> 
+      </p>
+    </div>
+  </footer>
+
+  <!-- 移动端菜单交互 -->
+  <script>
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+  </script>
+</body>
+</html>

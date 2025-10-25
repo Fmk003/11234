@@ -1,0 +1,313 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=no">
+  <title>新一代青年英烈事迹 - 参军报国</title>
+  
+  <!-- 引入外部资源 -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link href="https://cdn.jsdelivr.net/npm/font-awesome@4.7.0/css/font-awesome.min.css" rel="stylesheet">
+  
+  <!-- 配置Tailwind自定义颜色 -->
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          colors: {
+            army: {
+              green: '#2D5E40',
+              light: '#8AAA79',
+              dark: '#1A3A2A',
+              sand: '#D9C5B4'
+            },
+            military: {
+              red: '#C42021',
+              gold: '#D4AF37'
+            }
+          }
+        }
+      }
+    }
+  </script>
+  
+  <style type="text/tailwindcss">
+    @layer utilities {
+      .content-auto {
+        content-visibility: auto;
+      }
+      .text-shadow {
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+      }
+      .bg-overlay {
+        background-color: rgba(0, 0, 0, 0.6);
+      }
+    }
+  </style>
+  
+  <style>
+    /* 英雄区背景 */
+    .hero-honor {
+      background: linear-gradient(rgba(45, 94, 64, 0), rgba(26, 58, 42, 0.8)), 
+                  url('img/荣耀.jpg') center/cover no-repeat;
+      min-height: 60vh;
+    }
+    
+    /* 卡片悬停效果 */
+    .hero-card, .inspire-card {
+      transition: all 0.3s ease;
+    }
+    .hero-card:hover, .inspire-card:hover {
+      transform: translateY(-8px);
+      box-shadow: 0 12px 20px rgba(0, 0, 0, 0.15);
+    }
+    
+    /* 平滑滚动 */
+    html {
+      scroll-behavior: smooth;
+    }
+    
+    /* 导航栏滚动效果 */
+    .nav-scrolled {
+      background-color: rgba(45, 94, 64, 0.95);
+      box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.1);
+    }
+  </style>
+</head>
+
+<body class="font-sans text-gray-800 bg-gray-50">
+  <!-- 导航栏 -->
+  <header id="navbar" class="fixed w-full z-50 transition-all duration-300 bg-transparent">
+    <nav class="container mx-auto px-4 py-3 flex justify-between items-center">
+      <div class="flex items-center">
+        <div class="text-white font-bold text-2xl flex items-center">
+          <img src="img/五星.png" alt="图标" class="w-12 h-12 mr-2">
+          <span>英雄事迹</span>
+        </div>
+      </div>
+      
+      <!-- 桌面导航 -->
+      <div class="hidden md:flex space-x-8">
+        <a href="index.html#home" class="text-white hover:text-military-gold transition-colors">首页</a>
+		<a href="honor.html" class="text-military-gold border-b-2 border-military-gold pb-1">英雄事迹</a>
+        <a href="benefits.html" class="text-white hover:text-military-gold transition-colors">入伍优势</a>
+        <a href="requirements.html" class="text-white hover:text-military-gold transition-colors">入伍条件</a>
+        <a href="process.html" class="text-white hover:text-military-gold transition-colors">入伍流程</a>
+        <a href="gallery.html" class="text-white hover:text-military-gold transition-colors">军营生活</a>
+      </div>
+      
+      <!-- 移动端菜单按钮 -->
+      <div class="md:hidden">
+        <button id="menu-toggle" class="text-white text-2xl">
+          <i class="fa fa-bars"></i>
+        </button>
+      </div>
+    </nav>
+    
+    <!-- 移动端菜单 -->
+    <div id="mobile-menu" class="hidden md:hidden bg-army-dark text-white">
+      <div class="container mx-auto px-4 py-3 flex flex-col space-y-4">
+        <a href="index.html#home" class="py-2 border-b border-army-light hover:text-military-gold">首页</a>
+		<a href="honor.html" class="py-2 border-b border-army-light text-military-gold">英雄事迹</a>
+		
+        <a href="benefits.html" class="py-2 border-b border-army-light hover:text-military-gold">入伍优势</a>
+        <a href="requirements.html" class="py-2 border-b border-army-light hover:text-military-gold">入伍条件</a>
+        <a href="process.html" class="py-2 border-b border-army-light hover:text-military-gold">入伍流程</a>
+        <a href="gallery.html" class="py-2 hover:text-military-gold">军营生活</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- 英雄区 -->
+  <section class="hero-honor flex items-center justify-center text-white">
+    <div class="container mx-auto px-4 text-center py-20">
+      <h1 class="text-[clamp(2rem,5vw,3.5rem)] font-bold mb-6 text-shadow">新时代青年官兵的担当</h1>
+      <p class="text-[clamp(1rem,2vw,1.25rem)] max-w-3xl mx-auto text-shadow whitespace-nowrap">
+        他们用青春诠释忠诚，以热血践行使命，是新时代青年的榜样，用生命书写了"强国有我"的誓言
+      </p>
+    </div>
+  </section>
+
+  <!-- 英雄事迹主体 -->
+  <section class="py-16 bg-white">
+    <div class="container mx-auto px-4">
+      <!-- 英雄卡片网格（包含英烈卡片和激励卡片） -->
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-8">
+        <!-- 陈祥荣卡片 -->
+        <div class="hero-card bg-gray-50 rounded-xl overflow-hidden shadow-md">
+          <div class="h-64 overflow-hidden bg-center bg-contain bg-no-repeat transition-transform duration-700 hover:scale-110" 
+               style="background-image: url('img/陈祥荣.jpg')"
+               title="陈祥荣烈士">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <h3 class="text-xl font-bold text-army-dark">陈祥荣 - 19岁</h3>
+              <span class="ml-3 bg-military-red text-white text-xs px-2 py-1 rounded-full">一等功</span>
+            </div>
+            <p class="text-gray-600 mb-4">
+              福建屏南人（2001年生），2020年入伍成为边防战士。在加勒万河谷边境冲突中，面对越线敌军的猛烈攻击，他作为盾牌手冲在最前沿，用身体护住战友，奋力反击直至壮烈牺牲。入伍前，这个还带着稚气的少年在日记里写下"清澈的爱，只为中国"，用19岁的生命践行了这句誓言。
+            </p>
+            <div class="flex items-center text-military-red italic">
+              <i class="fa fa-quote-left mr-2"></i>
+              <span>"清澈的爱，只为中国"</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 郭豪卡片 -->
+        <div class="hero-card bg-gray-50 rounded-xl overflow-hidden shadow-md">
+          <div class="h-64 overflow-hidden">
+            <img src="img/郭豪.jpg" alt="郭豪烈士" class="w-full h-full object-cover transition-transform duration-700 hover:scale-110">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <h3 class="text-xl font-bold text-army-dark">郭豪 - 19岁</h3>
+              <span class="ml-3 bg-military-red text-white text-xs px-2 py-1 rounded-full">烈士</span>
+            </div>
+            <p class="text-gray-600 mb-4">
+              陕西乾县人（1999年生），西部战区陆军某旅上等兵。2018年7月，距退伍不足一月的他主动请缨参加高原演习，背负20余公斤装备向海拔5008米高地穿插，因高寒缺氧突发心脏骤停牺牲。他曾替战友扛机枪、站岗哨，头盔内侧写下的誓言震撼人心。
+            </p>
+            <div class="flex items-center text-military-red italic">
+              <i class="fa fa-quote-left mr-2"></i>
+              <span>"理想大于天，越苦越向前"</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 肖思远卡片 -->
+        <div class="hero-card bg-gray-50 rounded-xl overflow-hidden shadow-md">
+          <div class="h-64 overflow-hidden bg-center bg-contain bg-no-repeat transition-transform duration-700 hover:scale-110" 
+               style="background-image: url('img/肖思远.jpg')"
+               title="肖思远烈士">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <h3 class="text-xl font-bold text-army-dark">肖思远 - 24岁</h3>
+              <span class="ml-3 bg-military-red text-white text-xs px-2 py-1 rounded-full">一等功</span>
+            </div>
+            <p class="text-gray-600 mb-4">
+              河南延津人（1996年生），2016年入伍，生前系边防某部班长。2020年加勒万河谷冲突中，他在与越线敌军殊死搏斗时，已突围的他毅然转身冲回战场营救战友。激战中，他身中数伤仍坚持战斗，直至耗尽最后一丝力气壮烈牺牲。他的口袋里还揣着未寄出的情书，字里行间写满对恋人的思念，更藏着"守护好祖国疆域"的坚定信念。
+            </p>
+            <div class="flex items-center text-military-red italic">
+              <i class="fa fa-quote-left mr-2"></i>
+              <span>"我们就是祖国的界碑，脚下的每一寸土地，都是祖国的领土"</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 王焯冉卡片 -->
+        <div class="hero-card bg-gray-50 rounded-xl overflow-hidden shadow-md">
+          <div class="h-64 overflow-hidden bg-center bg-contain bg-no-repeat transition-transform duration-700 hover:scale-110" 
+               style="background-image: url('img/王焯冉.jpg')"
+               title="王焯冉烈士">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <h3 class="text-xl font-bold text-army-dark">王焯冉 - 24岁</h3>
+              <span class="ml-3 bg-military-red text-white text-xs px-2 py-1 rounded-full">一等功</span>
+            </div>
+            <p class="text-gray-600 mb-4">
+              河南周口人（1996年生）。边境巡逻时突遇山洪，为救助战友不幸被河水淹没，壮烈牺牲。他留给世界的最后一句话是"先救战友"。
+            </p>
+            <div class="flex items-center text-military-red italic">
+              <i class="fa fa-quote-left mr-2"></i>
+              <span>"儿子不孝，墓碑朝向家乡"</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 李波卡片 -->
+        <div class="hero-card bg-gray-50 rounded-xl overflow-hidden shadow-md">
+          <div class="h-64 overflow-hidden bg-center bg-contain bg-no-repeat transition-transform duration-700 hover:scale-110" 
+               style="background-image: url('img/李波.jpg')"
+               title="李波一等功">
+          </div>
+          <div class="p-6">
+            <div class="flex items-center mb-4">
+              <h3 class="text-xl font-bold text-army-dark">李波 - 25岁</h3>
+              <span class="ml-3 bg-military-red text-white text-xs px-2 py-1 rounded-full">一等功</span>
+            </div>
+            <p class="text-gray-600 mb-4">
+              云南昆明人（1996年生），边防战士。在边境扫雷任务中，面对即将爆炸的地雷，他推开战友，自己却被气浪掀翻，壮烈牺牲。
+            </p>
+            <div class="flex items-center text-military-red italic">
+              <i class="fa fa-quote-left mr-2"></i>
+              <span>"快趴下！危险！"</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- 激励话语卡片（与李波卡片对齐，作为网格第6项） -->
+        <div class="inspire-card bg-army-light/20 rounded-xl overflow-hidden shadow-md flex flex-col">
+          <!-- 顶部图标区（替代图片） -->
+          <div class="h-64 overflow-hidden bg-center bg-contain bg-no-repeat transition-transform duration-700 hover:scale-110" 
+                         style="background-image: url('img/边疆.jpg')"
+            <i class="fa fa-flag text-6xl text-army-dark"></i>
+          </div>
+          <!-- 内容区 -->
+          <div class="p-6 flex-grow">
+            <h3 class="text-xl font-bold text-army-dark mb-4">青春的召唤</h3>
+            <p class="text-gray-700 mb-4 leading-relaxed">
+              当边境的风掠过钢枪，当高原的雪覆盖迷彩，一代代青年用脚步丈量国土，用热血守护万家灯火。
+            </p>
+            <p class="text-army-dark font-bold text-lg mb-4">
+              到边疆去，到祖国最需要的地方去！
+            </p>
+            <p class="text-gray-700 leading-relaxed">
+              那里有未竟的理想，有等待书写的传奇，属于你们的故事，正在每一寸需要守护的土地上展开。
+            </p>
+          </div>
+        </div>
+      </div> <!-- 闭合卡片网格 -->
+    </div> <!-- 闭合容器 -->
+  </section> <!-- 闭合英雄事迹主体 -->
+
+  <!-- 致敬区 -->
+  <section class="py-16 bg-army-dark text-white text-center">
+    <div class="container mx-auto px-4">
+      <div class="max-w-3xl mx-auto">
+        <h2 class="text-[clamp(1.5rem,3vw,2.5rem)] font-bold mb-6">向新一代青年英雄致敬</h2>
+        <p class="mb-8 text-gray-300 text-lg">
+          他们用生命证明，新一代中国青年有理想、有担当、能吃苦、肯奋斗。英雄的事迹激励着更多青年
+          肩负起时代使命，为祖国的强大贡献青春力量。
+        </p>
+        <a href="index.html#contact" class="inline-block bg-military-red hover:bg-red-700 text-white font-bold py-3 px-8 rounded-lg transition-all duration-300 transform hover:scale-105">
+          传承英雄精神，参军报国
+        </a>
+      </div>
+    </div>
+  </section>
+
+  <!-- 页脚 -->
+  
+
+  <!-- JavaScript -->
+  <script>
+    // 导航栏滚动效果
+    window.addEventListener('scroll', function() {
+      const navbar = document.getElementById('navbar');
+      if (window.scrollY > 50) {
+        navbar.classList.add('nav-scrolled');
+      } else {
+        navbar.classList.remove('nav-scrolled');
+      }
+    });
+    
+    // 移动端菜单切换
+    document.getElementById('menu-toggle').addEventListener('click', function() {
+      const mobileMenu = document.getElementById('mobile-menu');
+      mobileMenu.classList.toggle('hidden');
+    });
+    
+    // 平滑滚动
+    document.querySelectorAll('a[href^="#"]').forEach(anchor => {
+      anchor.addEventListener('click', function (e) {
+        e.preventDefault();
+        document.querySelector(this.getAttribute('href')).scrollIntoView({
+          behavior: 'smooth'
+        });
+      });
+    });
+  </script>
+</body>
+</html>
